@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Apna Wallet",
+  "short_name": "Apna Wallet",
+  "description": "Your Money. Your Control.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071B16",
+  "theme_color": "#071B16",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
