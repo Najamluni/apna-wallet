@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna Wallet - Transaction History</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F2F6F4;
+  color: #123D32;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 28px;
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: white;
+  display: grid;
+  place-items: center;
+  color: #087B55;
+  text-decoration: none;
+  font-size: 25px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.header h2 {
+  font-size: 21px;
+}
+
+.header p {
+  font-size: 12px;
+  color: #82918A;
+  margin-top: 4px;
+}
+
+/* SUMMARY */
+
+.summary-title {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.summary-card {
+  padding: 17px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 15px #00000007;
+}
+
+.summary-card p {
+  font-size: 11px;
+  color: #82918A;
+}
+
+.summary-card h3 {
+  font-size: 19px;
+  margin-top: 10px;
+}
+
+.green {
+  color: #087B55;
+}
+
+.red {
+  color: #D35454;
+}
+
+/* SEARCH */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 28px 0 15px;
+}
+
+.section-heading h3 {
+  font-size: 18px;
+}
+
+.section-heading span {
+  font-size: 11px;
+  color: #82918A;
+}
+
+.search-box {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #E0E8E3;
+  border-radius: 12px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+.search-box:focus {
+  border-color: #087B55;
+}
+
+/* FILTER */
+
+.filters {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  border: 1px solid #DCE6E0;
+  border-radius: 20px;
+  background: white;
+  color: #6F8177;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #087B55;
+  border-color: #087B55;
+  color: white;
+}
+
+/* DATE */
+
+.date-title {
+  font-size: 13px;
+  color: #82918A;
+  margin: 20px 0 10px;
+}
+
+/* TRANSACTION */
+
+.transaction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px;
+  background: white;
+  border-radius: 15px;
+  margin-bottom: 11px;
+  box-shadow: 0 3px 12px #00000006;
+}
+
+.transaction-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.trans-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.sent-bg {
+  background: #FFF0F0;
+  color: #D35454;
+}
+
+.received-bg {
+  background: #EAF7EF;
+  color: #087B55;
+}
+
+.details {
+  min-width: 0;
+}
+
+.details strong {
+  font-size: 13px;
+}
+
+.details p {
+  font-size: 11px;
+  color: #929E97;
+  margin-top: 6px;
+}
+
+.transaction-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.amount {
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-block;
+  font-size: 10px;
+  color: #087B55;
+  background: #EAF7EF;
+  padding: 5px 8px;
+  border-radius: 20px;
+  margin-top: 7px;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
+  display: none;
+  text-align: center;
+  padding: 30px 10px;
+  color: #82918A;
+  background: white;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  color: #98A69F;
+  font-size: 11px;
+  margin-top: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <a href="dashboard.html" class="back-btn">‹</a>
+
+    <div>
+      <h2>Transaction History</h2>
+      <p>Manage your wallet activity</p>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY -->
+
+  <h3 class="summary-title">Transaction Summary</h3>
+
+  <div class="summary">
+
+    <div class="summary-card">
+      <p>Total Received</p>
+      <h3 class="green">Rs. 2,500</h3>
+    </div>
+
+    <div class="summary-card">
+      <p>Total Sent</p>
+      <h3 class="red">Rs. 2,700</h3>
+    </div>
+
+  </div>
+
+  <!-- TRANSACTIONS -->
+
+  <div class="section-heading">
+    <h3>Recent Activity</h3>
+    <span>All Transactions</span>
+  </div>
+
+  <!-- SEARCH -->
+
+  <input
+    type="search"
+    class="search-box"
+    id="searchInput"
+    placeholder="Search transactions..."
+    oninput="filterTransactions()"
+  >
+
+  <!-- FILTER -->
+
+  <div class="filters">
+
+    <button class="filter-btn active"
+      onclick="setFilter('all', this)">
+      All
+    </button>
+
+    <button class="filter-btn"
+      onclick="setFilter('sent', this)">
+      Sent
+    </button>
+
+    <button class="filter-btn"
+      onclick="setFilter('received', this)">
+      Received
+    </button>
+
+  </div>
+
+  <!-- TODAY -->
+
+  <p class="date-title">30 December 2026</p>
+
+  <div class="transaction" data-type="sent">
+
+    <div class="transaction-left">
+
+      <div class="trans-icon sent-bg">↗</div>
+
+      <div class="details">
+        <strong>Money Sent</strong>
+        <p>To: 03012345678</p>
+      </div>
+
+    </div>
+
+    <div class="transaction-right">
+      <div class="amount red">- Rs. 1,000</div>
+      <span class="status">Completed</span>
+    </div>
+
+  </div>
+
+  <!-- YESTERDAY -->
+
+  <p class="date-title">29 December 2026</p>
+
+  <div class="transaction" data-type="received">
+
+    <div class="transaction-left">
+
+      <div class="trans-icon received-bg">↙</div>
+
+      <div class="details">
+        <strong>Money Received</strong>
+        <p>From: 03098765432</p>
+      </div>
+
+    </div>
+
+    <div class="transaction-right">
+      <div class="amount green">+ Rs. 2,500</div>
+      <span class="status">Completed</span>
+    </div>
+
+  </div>
+
+  <!-- 28 DECEMBER -->
+
+  <p class="date-title">28 December 2026</p>
+
+  <div class="transaction" data-type="sent">
+
+    <div class="transaction-left">
+
+      <div class="trans-icon sent-bg">📱</div>
+
+      <div class="details">
+        <strong>Mobile Load</strong>
+        <p>Mobile Recharge</p>
+      </div>
+
+    </div>
+
+    <div class="transaction-right">
+      <div class="amount red">- Rs. 500</div>
+      <span class="status">Completed</span>
+    </div>
+
+  </div>
+
+  <!-- 27 DECEMBER -->
+
+  <p class="date-title">27 December 2026</p>
+
+  <div class="transaction" data-type="sent">
+
+    <div class="transaction-left">
+
+      <div class="trans-icon sent-bg">▤</div>
+
+      <div class="details">
+        <strong>Bill Payment</strong>
+        <p>Utility Bill</p>
+      </div>
+
+    </div>
+
+    <div class="transaction-right">
+      <div class="amount red">- Rs. 1,200</div>
+      <span class="status">Completed</span>
+    </div>
+
+  </div>
+
+  <div class="empty" id="emptyMessage">
+    No transactions found.
+  </div>
+
+  <div class="footer">
+    Apna Wallet © 2026
+    <br><br>
+    These are sample transactions.
+  </div>
+
+</div>
+
+<script>
+
+let currentFilter = "all";
+
+function filterTransactions() {
+
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const transactions =
+    document.querySelectorAll(".transaction");
+
+  let visibleCount = 0;
+
+  transactions.forEach(function(item) {
+
+    const type = item.dataset.type;
+    const text = item.innerText.toLowerCase();
+
+    const matchesFilter =
+      currentFilter === "all" || type === currentFilter;
+
+    const matchesSearch = text.includes(search);
+
+    if (matchesFilter && matchesSearch) {
+      item.style.display = "flex";
+      visibleCount++;
+    } else {
+      item.style.display = "none";
+    }
+
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    visibleCount === 0 ? "block" : "none";
+
+}
+
+function setFilter(type, button) {
+
+  currentFilter = type;
+
+  document.querySelectorAll(".filter-btn").forEach(function(btn) {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  filterTransactions();
+
+}
+
+</script>
+
+</body>
+</html>

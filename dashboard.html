@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Wallet | Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071B16;
+  color: white;
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.container {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  object-fit: contain;
+  background: white;
+  padding: 4px;
+}
+
+.brand h2 {
+  font-size: 19px;
+}
+
+.brand p {
+  font-size: 10px;
+  color: #8DA99C;
+  margin-top: 5px;
+}
+
+.logout {
+  background: #17372C;
+  color: #34D399;
+  border: 1px solid #315444;
+  padding: 11px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* WELCOME */
+.welcome {
+  margin-bottom: 22px;
+}
+
+.welcome p {
+  color: #8DA99C;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.mobile-number {
+  color: #A7C0B3;
+  font-size: 12px;
+}
+
+/* BALANCE */
+.balance-card {
+  background: linear-gradient(135deg,#10B981,#047857,#103C32);
+  border: 1px solid #328D69;
+  border-radius: 24px;
+  padding: 25px 22px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.balance-top,
+.balance-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.balance-label {
+  color: #D8F5E8;
+  font-size: 13px;
+}
+
+.wallet-status {
+  background: rgba(255,255,255,0.15);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.balance {
+  font-size: 34px;
+  font-weight: bold;
+  margin: 22px 0 25px;
+  overflow-wrap: anywhere;
+}
+
+.balance-bottom span {
+  font-size: 12px;
+  color: #D8F5E8;
+}
+
+.hide-btn {
+  background: rgba(255,255,255,0.17);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+/* ACTIONS */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.action-card {
+  border: none;
+  border-radius: 18px;
+  padding: 20px 14px;
+  text-align: left;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.send {
+  background: linear-gradient(135deg,#10B981,#047857);
+}
+
+.receive {
+  background: #17372C;
+  border: 1px solid #315444;
+}
+
+.action-icon {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 13px;
+}
+
+/* SECTIONS */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 31px 0 16px;
+}
+
+.section-title h3 {
+  font-size: 17px;
+}
+
+.section-title a {
+  color: #34D399;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+/* SERVICES */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 11px;
+}
+
+.service {
+  background: #102C23;
+  border: 1px solid #23483A;
+  border-radius: 17px;
+  padding: 18px 5px;
+  text-align: center;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.service-icon {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 11px;
+}
+
+/* TRANSACTIONS */
+.transaction {
+  background: #102C23;
+  border: 1px solid #23483A;
+  border-radius: 16px;
+  padding: 16px 13px;
+  margin-top: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.transaction-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.transaction-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: #173D2F;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.transaction-name {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.transaction-date {
+  color: #829B8E;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+.green {
+  color: #34D399;
+  font-size: 13px;
+}
+
+.red {
+  color: #F87171;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 460px;
+  margin: auto;
+  background: #102C23;
+  border-top: 1px solid #23483A;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px 20px;
+  z-index: 10;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+  color: #829B8E;
+  font-size: 10px;
+  text-align: center;
+  flex: 1;
+}
+
+.nav-icon {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.nav-item.active {
+  color: #34D399;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.note {
+  text-align: center;
+  color: #668477;
+  font-size: 11px;
+  margin-top: 28px;
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 15px;
+  }
+
+  .balance {
+    font-size: 28px;
+  }
+
+  .services {
+    gap: 7px;
+  }
+
+  .brand h2 {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="brand">
+      <img src="logo.png" alt="Apna Wallet Logo" class="logo">
+      <div>
+        <h2>Apna Wallet</h2>
+        <p>YOUR MONEY. YOUR CONTROL.</p>
+      </div>
+    </div>
+
+    <button class="logout" onclick="logout()">Logout ↗</button>
+  </div>
+
+  <div class="welcome">
+    <p>Welcome Back 👋</p>
+    <h2 id="userName">Apna Wallet User</h2>
+    <div class="mobile-number">
+      Mobile: <span id="userMobile">Loading...</span>
+    </div>
+  </div>
+
+  <div class="balance-card">
+    <div class="balance-top">
+      <span class="balance-label">Available Balance</span>
+      <span class="wallet-status">● Active Wallet</span>
+    </div>
+
+    <div class="balance" id="walletBalance">Rs. 0</div>
+
+    <div class="balance-bottom">
+      <span>My Wallet</span>
+      <button class="hide-btn" id="hideBalanceBtn" onclick="toggleBalance()">
+        Hide Balance
+      </button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action-card send" onclick="location.href='send.html'">
+      <span class="action-icon">↗</span>
+      Send Money
+    </button>
+
+    <button class="action-card receive" onclick="location.href='receive.html'">
+      <span class="action-icon">↓</span>
+      Receive Money
+    </button>
+  </div>
+
+  <div class="section-title">
+    <h3>Quick Services</h3>
+  </div>
+
+  <div class="services">
+    <button class="service" onclick="location.href='history.html'">
+      <span class="service-icon">↔</span>History
+    </button>
+
+    <button class="service" onclick="location.href='change-pin.html'">
+      <span class="service-icon">🔐</span>Change PIN
+    </button>
+
+    <button class="service" onclick="location.href='profile.html'">
+      <span class="service-icon">👤</span>My Profile
+    </button>
+
+    <button class="service" onclick="location.href='settings.html'">
+      <span class="service-icon">⚙️</span>Settings
+    </button>
+
+    <button class="service" onclick="location.href='help.html'">
+      <span class="service-icon">❔</span>Help Center
+    </button>
+  </div>
+
+  <div class="section-title">
+    <h3>Recent Transactions</h3>
+    <a href="history.html">View All →</a>
+  </div>
+
+  <div class="transaction">
+    <div class="transaction-left">
+      <div class="transaction-icon">📱</div>
+      <div>
+        <div class="transaction-name">Mobile Load</div>
+        <div class="transaction-date">Demo Transaction</div>
+      </div>
+    </div>
+    <strong class="red">- Rs. 500</strong>
+  </div>
+
+  <div class="transaction">
+    <div class="transaction-left">
+      <div class="transaction-icon">↓</div>
+      <div>
+        <div class="transaction-name">Money Received</div>
+        <div class="transaction-date">Demo Transaction</div>
+      </div>
+    </div>
+    <strong class="green">+ Rs. 2,000</strong>
+  </div>
+
+  <div class="transaction">
+    <div class="transaction-left">
+      <div class="transaction-icon">🧾</div>
+      <div>
+        <div class="transaction-name">Bill Payment</div>
+        <div class="transaction-date">Demo Transaction</div>
+      </div>
+    </div>
+    <strong class="red">- Rs. 1,200</strong>
+  </div>
+
+  <p class="note">APNA WALLET APPLICATION</p>
+
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="location.href='dashboard.html'">
+    <span class="nav-icon">⌂</span>Home
+  </button>
+
+  <button class="nav-item" onclick="location.href='history.html'">
+    <span class="nav-icon">↔</span>History
+  </button>
+
+  <button class="nav-item" onclick="location.href='profile.html'">
+    <span class="nav-icon">♙</span>Profile
+  </button>
+
+  <button class="nav-item" onclick="location.href='settings.html'">
+    <span class="nav-icon">⚙</span>Settings
+  </button>
+</div>
+
+<script src="account.js"></script>
+
+<script>
+// LOGIN CHECK
+if (sessionStorage.getItem("pakwalletLogin") !== "true") {
+    window.location.href = "login.html";
+}
+
+// USER INFORMATION
+let actualBalance = 0;
+let balanceVisible = true;
+
+if (window.pakwalletUser) {
+
+    document.getElementById("userName").textContent =
+        pakwalletUser.name || "Apna Wallet User";
+
+    document.getElementById("userMobile").textContent =
+        pakwalletUser.mobile || "Not Available";
+
+    actualBalance = Number(pakwalletUser.balance) || 0;
+
+} else {
+
+    document.getElementById("userName").textContent = "Apna Wallet User";
+    document.getElementById("userMobile").textContent = "Not Available";
+
+}
+
+function displayBalance() {
+    return "Rs. " + actualBalance.toLocaleString("en-PK");
+}
+
+function toggleBalance() {
+    const balance = document.getElementById("walletBalance");
+    const button = document.getElementById("hideBalanceBtn");
+
+    if (balanceVisible) {
+        balance.textContent = "••••••";
+        button.textContent = "Show Balance";
+        balanceVisible = false;
+    } else {
+        balance.textContent = displayBalance();
+        button.textContent = "Hide Balance";
+        balanceVisible = true;
+    }
+}
+
+// LOGOUT
+function logout() {
+    sessionStorage.removeItem("pakwalletLogin");
+    sessionStorage.removeItem("apnawalletLogin");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

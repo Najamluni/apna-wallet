@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & Support - Apna Wallet</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #F3F7F5;
+      color: #173D31;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: 15px auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .back-btn {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: #087B55;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .header h2 {
+      color: #087B55;
+      font-size: 22px;
+    }
+
+    .subtitle {
+      color: #82938B;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #087B55, #064C38);
+      color: white;
+      padding: 25px 20px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 20px rgba(8,123,85,0.15);
+    }
+
+    .hero-icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .hero h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #D8EEE5;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 14px;
+      color: #82938B;
+      margin: 22px 5px 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .faq {
+      background: white;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+    }
+
+    .question {
+      width: 100%;
+      padding: 17px;
+      border: none;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      color: #173D31;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      gap: 12px;
+    }
+
+    .question span:last-child {
+      color: #087B55;
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+
+    .answer {
+      display: none;
+      padding: 0 17px 17px;
+      color: #788A81;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .faq.active .answer {
+      display: block;
+    }
+
+    .faq.active .question span:last-child {
+      transform: rotate(45deg);
+    }
+
+    .support-card {
+      background: white;
+      padding: 19px;
+      border-radius: 15px;
+      margin-top: 12px;
+    }
+
+    .support-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .support-card p {
+      color: #82938B;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .support-status {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 7px 11px;
+      border-radius: 20px;
+      background: #FFF2DD;
+      color: #A66B16;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .demo-note {
+      background: #E8F5EF;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+      color: #42715D;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .dashboard-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      background: #087B55;
+      color: white;
+      border: none;
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9AA9A1;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <button class="back-btn" onclick="history.back()">‹</button>
+    <div>
+      <h2>Help & Support</h2>
+      <p class="subtitle">How can we help you?</p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-icon">🎧</div>
+    <h3>Welcome to Help Center</h3>
+    <p>
+      Find answers to common questions and learn
+      how to use Apna Wallet.
+    </p>
+  </div>
+
+  <div class="section-title">Frequently Asked Questions</div>
+
+  <div class="faq">
+    <button class="question" onclick="toggleFAQ(this)">
+      <span>How can I send money?</span>
+      <span>+</span>
+    </button>
+    <div class="answer">
+      Open the Send Money page from your Dashboard.
+      Enter the receiver's mobile number and amount.
+      This feature is currently for demonstration only.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="question" onclick="toggleFAQ(this)">
+      <span>How can I receive money?</span>
+      <span>+</span>
+    </button>
+    <div class="answer">
+      Open the Receive Money page to view the demo
+      wallet number. Actual money cannot be received
+      through this application yet.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="question" onclick="toggleFAQ(this)">
+      <span>How can I change my PIN?</span>
+      <span>+</span>
+    </button>
+    <div class="answer">
+      Open your Dashboard, go to Change PIN,
+      enter your current PIN and choose a new PIN.
+      The actual PIN update is not connected yet.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="question" onclick="toggleFAQ(this)">
+      <span>How can I check my transactions?</span>
+      <span>+</span>
+    </button>
+    <div class="answer">
+      Open Transaction History from your Dashboard.
+      You can view the sample transactions displayed
+      in this demo application.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="question" onclick="toggleFAQ(this)">
+      <span>What should I do if I forget my PIN?</span>
+      <span>+</span>
+    </button>
+    <div class="answer">
+      Open the Forgot PIN page from the Login screen.
+      PIN recovery is not connected to a real service yet.
+    </div>
+  </div>
+
+  <div class="section-title">Contact Support</div>
+
+  <div class="support-card">
+    <h3>Need More Help?</h3>
+    <p>
+      Our customer support service is not connected yet.
+      Please check this section in a future version.
+    </p>
+    <span class="support-status">Support Not Available</span>
+  </div>
+
+  <div class="demo-note">
+    <strong>Important Notice</strong><br>
+    Apna Wallet is currently a demo application.
+    It is not connected to any bank or payment service.
+    No real money transfers or financial transactions
+    are performed.
+  </div>
+
+  <button class="dashboard-btn"
+    onclick="location.href='dashboard.html'">
+    Back to Dashboard
+  </button>
+
+  <div class="footer">
+    Apna Wallet © 2026<br>
+    Version 1.0
+  </div>
+
+</div>
+
+<script>
+  function toggleFAQ(button) {
+    const faq = button.parentElement;
+    faq.classList.toggle("active");
+  }
+</script>
+
+</body>
+</html>

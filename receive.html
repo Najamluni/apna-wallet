@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna Wallet - Receive Money</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F2F6F4;
+  color: #123D32;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 28px;
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: white;
+  display: grid;
+  place-items: center;
+  color: #087B55;
+  text-decoration: none;
+  font-size: 25px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.header h2 {
+  font-size: 21px;
+}
+
+.header p {
+  font-size: 12px;
+  color: #82918A;
+  margin-top: 4px;
+}
+
+/* TOP CARD */
+
+.top-card {
+  background: linear-gradient(135deg, #075B43, #0B9667);
+  color: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px #087B5530;
+}
+
+.top-card::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #ffffff12;
+  right: -45px;
+  top: -55px;
+}
+
+.top-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: #ffffff20;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  font-size: 27px;
+}
+
+.top-card h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.top-card p {
+  font-size: 13px;
+  opacity: .85;
+  line-height: 1.5;
+}
+
+/* MAIN CARD */
+
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 20px;
+  margin-top: 24px;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.card-subtitle {
+  font-size: 12px;
+  color: #82918A;
+  margin-bottom: 22px;
+}
+
+/* WALLET NUMBER */
+
+.number-box {
+  background: #F2F8F5;
+  border: 1px solid #DCEBE2;
+  padding: 19px 12px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.number-label {
+  font-size: 12px;
+  color: #82918A;
+}
+
+.number {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #087B55;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.account-type {
+  font-size: 11px;
+  color: #82918A;
+}
+
+/* QR BOX */
+
+.qr-section {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.qr-section h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.qr-section p {
+  font-size: 12px;
+  color: #82918A;
+}
+
+.qr-box {
+  width: 180px;
+  height: 180px;
+  border: 2px dashed #B5D9C6;
+  border-radius: 15px;
+  margin: 18px auto;
+  display: grid;
+  place-items: center;
+  background: #F8FCF9;
+  color: #087B55;
+}
+
+.qr-box span {
+  text-align: center;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+/* BUTTONS */
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.copy-btn {
+  background: #087B55;
+  color: white;
+  margin-top: 20px;
+}
+
+.share-btn {
+  background: #EAF5EF;
+  color: #087B55;
+  margin-top: 11px;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+/* INFORMATION */
+
+.info-card {
+  background: white;
+  padding: 20px;
+  border-radius: 17px;
+  margin-top: 20px;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.info-card h3 {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.info-item {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  margin-top: 13px;
+  font-size: 12px;
+  color: #718078;
+  line-height: 1.5;
+}
+
+.info-icon {
+  width: 27px;
+  height: 27px;
+  background: #EAF5EF;
+  color: #087B55;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.message {
+  text-align: center;
+  color: #087B55;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #98A69F;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+    <a href="dashboard.html" class="back-btn">‹</a>
+
+    <div>
+      <h2>Receive Money</h2>
+      <p>Get money from others</p>
+    </div>
+  </div>
+
+  <!-- TOP CARD -->
+
+  <div class="top-card">
+    <div class="top-icon">↓</div>
+    <h2>Receive Money</h2>
+    <p>
+      Receive money easily by sharing your
+      Apna Wallet number.
+    </p>
+  </div>
+
+  <!-- WALLET DETAILS -->
+
+  <div class="card">
+
+    <h3>My Wallet Details</h3>
+    <p class="card-subtitle">
+      Share these details with the sender.
+    </p>
+
+    <div class="number-box">
+
+      <div class="number-label">
+        YOUR WALLET NUMBER
+      </div>
+
+      <div class="number" id="walletNumber">
+        03001234567
+      </div>
+
+      <div class="account-type">
+        Apna Wallet Account
+      </div>
+
+    </div>
+
+    <!-- QR CODE DEMO -->
+
+    <div class="qr-section">
+
+      <h3>My QR Code</h3>
+
+      <p>
+        Scan to identify your wallet.
+      </p>
+
+      <div class="qr-box">
+        <span>
+          QR CODE<br>
+          <strong>Coming Soon</strong>
+        </span>
+      </div>
+
+    </div>
+
+    <button class="copy-btn" onclick="copyNumber()">
+      Copy Wallet Number
+    </button>
+
+    <button class="share-btn" onclick="shareNumber()">
+      Share Wallet Number
+    </button>
+
+    <p class="message" id="message"></p>
+
+  </div>
+
+  <!-- INFORMATION -->
+
+  <div class="info-card">
+
+    <h3>How to Receive Money?</h3>
+
+    <div class="info-item">
+      <div class="info-icon">1</div>
+      <div>Share your wallet number with the sender.</div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-icon">2</div>
+      <div>The sender enters your number and transfer amount.</div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-icon">3</div>
+      <div>Check your wallet balance after a successful transfer.</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Apna Wallet © 2026
+  </div>
+
+</div>
+
+<script>
+
+// COPY WALLET NUMBER
+
+function copyNumber() {
+
+  const number = document.getElementById("walletNumber").innerText;
+  const message = document.getElementById("message");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+
+    navigator.clipboard.writeText(number)
+      .then(function() {
+        message.innerText = "Wallet number copied successfully!";
+      })
+      .catch(function() {
+        message.innerText = "Copy unavailable. Please copy manually.";
+      });
+
+  } else {
+    message.innerText = "Copy unavailable. Please copy manually.";
+  }
+
+}
+
+// SHARE WALLET NUMBER
+
+function shareNumber() {
+
+  const number = document.getElementById("walletNumber").innerText;
+
+  if (navigator.share) {
+
+    navigator.share({
+      title: "Apna Wallet",
+      text: "My Apna Wallet Number: " + number
+    }).catch(function() {});
+
+  } else {
+
+    copyNumber();
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>

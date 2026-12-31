@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna Wallet - Send Money</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F2F6F4;
+  color: #123D32;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 28px;
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: white;
+  display: grid;
+  place-items: center;
+  color: #087B55;
+  text-decoration: none;
+  font-size: 24px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.header h2 {
+  font-size: 21px;
+}
+
+.header p {
+  color: #82918A;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+  background: linear-gradient(135deg, #075B43, #0B9667);
+  padding: 23px;
+  border-radius: 20px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px #087B5530;
+}
+
+.balance-card::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #ffffff12;
+  right: -45px;
+  top: -55px;
+}
+
+.balance-title {
+  font-size: 13px;
+  opacity: .85;
+}
+
+.balance-amount {
+  font-size: 30px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.wallet-label {
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: .85;
+}
+
+/* FORM CARD */
+
+.form-card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  margin-top: 25px;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.form-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 13px;
+  color: #82918A;
+  margin-bottom: 23px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.input-box {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #DCE6E0;
+  border-radius: 12px;
+  background: #FAFCFB;
+  font-size: 16px;
+  outline: none;
+  color: #123D32;
+}
+
+input:focus {
+  border-color: #087B55;
+  background: white;
+}
+
+input::placeholder {
+  color: #AAB6B0;
+}
+
+.amount-box {
+  position: relative;
+}
+
+.currency {
+  position: absolute;
+  right: 15px;
+  top: 16px;
+  font-weight: bold;
+  color: #087B55;
+  pointer-events: none;
+}
+
+/* QUICK AMOUNTS */
+
+.quick-title {
+  font-size: 12px;
+  color: #82918A;
+  margin: -7px 0 10px;
+}
+
+.quick-amounts {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.quick-amounts button {
+  flex: 1;
+  padding: 11px 4px;
+  border: 1px solid #DCE6E0;
+  border-radius: 10px;
+  background: #F8FBF9;
+  color: #087B55;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* INFO */
+
+.info {
+  background: #EFF8F3;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #477260;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+.info strong {
+  color: #087B55;
+}
+
+/* BUTTON */
+
+.continue-btn {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 13px;
+  background: #087B55;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 22px;
+  cursor: pointer;
+}
+
+.continue-btn:active {
+  transform: scale(.98);
+}
+
+.message {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+.footer {
+  text-align: center;
+  color: #98A69F;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+    <a href="dashboard.html" class="back-btn">‹</a>
+
+    <div>
+      <h2>Send Money</h2>
+      <p>Transfer money easily</p>
+    </div>
+  </div>
+
+  <!-- BALANCE -->
+
+  <div class="balance-card">
+    <div class="balance-title">Available Balance</div>
+
+    <div class="balance-amount" id="availableBalance">
+      Rs. 0
+    </div>
+
+    <div class="wallet-label">● Apna Wallet Account</div>
+  </div>
+
+  <!-- FORM -->
+
+  <div class="form-card">
+
+    <h3>Transfer Details</h3>
+    <p class="description">
+      Enter receiver details to continue.
+    </p>
+
+    <label>Receiver Mobile Number</label>
+
+    <div class="input-box">
+      <input
+        type="tel"
+        id="mobile"
+        placeholder="03XXXXXXXXX"
+        maxlength="11"
+        inputmode="numeric"
+      >
+    </div>
+
+    <label>Enter Amount</label>
+
+    <div class="input-box amount-box">
+      <input
+        type="number"
+        id="amount"
+        placeholder="0"
+        min="1"
+        inputmode="decimal"
+      >
+      <span class="currency">PKR</span>
+    </div>
+
+    <p class="quick-title">Quick Amount</p>
+
+    <div class="quick-amounts">
+      <button type="button" onclick="setAmount(500)">500</button>
+      <button type="button" onclick="setAmount(1000)">1,000</button>
+      <button type="button" onclick="setAmount(2000)">2,000</button>
+      <button type="button" onclick="setAmount(5000)">5,000</button>
+    </div>
+
+    <div class="info">
+      <strong>Note:</strong>
+      Please check the receiver's mobile number carefully before continuing.
+    </div>
+
+    <button class="continue-btn" onclick="sendMoney()">
+      Continue →
+    </button>
+
+    <p class="message" id="message"></p>
+
+  </div>
+
+  <div class="footer">
+    Apna Wallet © 2026
+  </div>
+
+</div>
+
+<script>
+
+// LOAD ACCOUNT BALANCE
+
+let walletBalance = 0;
+
+if (typeof pakwalletUser !== "undefined" && pakwalletUser) {
+  walletBalance = Number(pakwalletUser.balance) || 0;
+}
+
+document.getElementById("availableBalance").innerText =
+  "Rs. " + walletBalance.toLocaleString("en-PK");
+
+// QUICK AMOUNT
+
+function setAmount(value) {
+  document.getElementById("amount").value = value;
+}
+
+// SEND MONEY VALIDATION
+
+function sendMoney() {
+
+  const mobile = document.getElementById("mobile").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+  const message = document.getElementById("message");
+
+  message.style.color = "#D94848";
+
+  if (!/^03[0-9]{9}$/.test(mobile)) {
+    message.innerText = "Please enter a valid mobile number.";
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    message.innerText = "Please enter a valid amount.";
+    return;
+  }
+
+  if (amount > walletBalance) {
+    message.innerText = "Insufficient wallet balance.";
+    return;
+  }
+
+  message.style.color = "#087B55";
+
+  message.innerText =
+    "Demo only: Money transfer is not connected.";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna Wallet | OTP Verification</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(145deg,#061B14,#0B3024,#071B16);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* BRAND */
+
+.brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  width: 76px;
+  height: 76px;
+  margin: auto;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#34D399,#047857);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 900;
+  box-shadow: 0 10px 35px rgba(16,185,129,0.25);
+}
+
+.brand h1 {
+  font-size: 29px;
+  margin-top: 14px;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  color: #8DA99C;
+  font-size: 12px;
+  margin-top: 7px;
+  letter-spacing: 1.5px;
+}
+
+/* CARD */
+
+.card {
+  background: #102C23;
+  border: 1px solid #23483A;
+  border-radius: 25px;
+  padding: 30px 23px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.otp-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
+  border-radius: 22px;
+  background: #173F30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+}
+
+.welcome {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #9BB3A8;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* OTP INPUT */
+
+label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: bold;
+  color: #D7E8DF;
+  margin-bottom: 12px;
+}
+
+.otp-input {
+  width: 100%;
+  padding: 19px 12px;
+  border: 1px solid #315444;
+  border-radius: 14px;
+  background: #0A211A;
+  color: white;
+  font-size: 25px;
+  text-align: center;
+  letter-spacing: 12px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.otp-input:focus {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.10);
+}
+
+.otp-input::placeholder {
+  color: #6F8A7D;
+  letter-spacing: 8px;
+}
+
+/* BUTTON */
+
+.verify-btn {
+  width: 100%;
+  padding: 17px;
+  margin-top: 23px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(100deg,#10B981,#047857);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(16,185,129,0.20);
+  transition: 0.2s;
+}
+
+.verify-btn:active {
+  transform: scale(0.97);
+}
+
+/* RESEND */
+
+.resend {
+  color: #9BB3A8;
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+.resend button {
+  background: none;
+  border: none;
+  color: #34D399;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* MESSAGE */
+
+.message {
+  color: #34D399;
+  font-size: 13px;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  color: #668477;
+  font-size: 11px;
+  margin-top: 25px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 25px 17px;
+  }
+
+  .welcome {
+    font-size: 22px;
+  }
+
+  .otp-input {
+    letter-spacing: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">
+
+    <div class="logo">A</div>
+
+    <h1>Apna Wallet</h1>
+
+    <p>YOUR MONEY. YOUR CONTROL.</p>
+
+  </div>
+
+  <div class="card">
+
+    <div class="otp-icon">🔐</div>
+
+    <h2 class="welcome">Verify Your Number</h2>
+
+    <p class="description">
+      We've prepared a verification step
+      to help protect your Apna Wallet account.
+      Enter your 6-digit verification code below.
+    </p>
+
+    <label>6-Digit Verification Code</label>
+
+    <input
+      type="text"
+      id="otp"
+      class="otp-input"
+      placeholder="000000"
+      maxlength="6"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+    >
+
+    <button class="verify-btn" onclick="verifyOTP()">
+      Verify OTP →
+    </button>
+
+    <div class="resend">
+      Didn't receive the code?
+      <button onclick="resendOTP()">Resend Code</button>
+    </div>
+
+    <p class="message" id="message"></p>
+
+  </div>
+
+  <div class="footer">
+    APNA WALLET APPLICATION
+  </div>
+
+</div>
+
+<script>
+
+function verifyOTP() {
+
+  let otp = document.getElementById("otp").value;
+  let message = document.getElementById("message");
+
+  message.style.color = "#F87171";
+
+  if (!/^[0-9]{6}$/.test(otp)) {
+    message.innerText =
+      "Please enter a valid 6-digit code.";
+    return;
+  }
+
+  message.style.color = "#34D399";
+
+  message.innerText =
+    "Demo only: Real OTP verification is not connected.";
+
+}
+
+function resendOTP() {
+
+  document.getElementById("message").style.color = "#34D399";
+
+  document.getElementById("message").innerText =
+    "Demo only: OTP resend service is not connected.";
+
+}
+
+</script>
+
+</body>
+</html>

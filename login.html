@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Wallet | Secure Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: #071B16;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 410px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  width: 90px;
+  height: 90px;
+  margin: auto;
+  border-radius: 24px;
+  object-fit: contain;
+  background: #102C23;
+  padding: 5px;
+  box-shadow: 0 10px 35px rgba(16,185,129,0.25);
+}
+
+.brand h1 {
+  font-size: 29px;
+  margin-top: 14px;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  color: #8DA99C;
+  font-size: 13px;
+  margin-top: 7px;
+  letter-spacing: 1px;
+}
+
+.card {
+  background: #102C23;
+  border: 1px solid #23483A;
+  border-radius: 25px;
+  padding: 28px 23px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.welcome {
+  font-size: 25px;
+  margin-bottom: 9px;
+}
+
+.description {
+  color: #9BB3A8;
+  font-size: 14px;
+  margin-bottom: 27px;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #D7E8DF;
+  margin-bottom: 10px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: #0A211A;
+  border: 1px solid #315444;
+  border-radius: 13px;
+  padding: 0 14px;
+  margin-bottom: 21px;
+  transition: 0.3s;
+}
+
+.input-group:focus-within {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.10);
+}
+
+.input-icon {
+  font-size: 18px;
+  color: #10B981;
+  margin-right: 12px;
+}
+
+input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 17px 0;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: #6F8A7D;
+}
+
+.show-btn {
+  background: transparent;
+  border: none;
+  color: #10B981;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(100deg,#10B981,#047857);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 5px;
+  box-shadow: 0 8px 25px rgba(16,185,129,0.20);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-btn:active {
+  transform: scale(0.97);
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+
+a {
+  text-decoration: none;
+  color: #34D399;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.signup {
+  text-align: center;
+  margin-top: 25px;
+  color: #A1B8AC;
+  font-size: 14px;
+}
+
+.signup a {
+  margin-left: 4px;
+}
+
+.message {
+  text-align: center;
+  color: #34D399;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.footer {
+  text-align: center;
+  color: #668477;
+  font-size: 11px;
+  margin-top: 25px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 23px 17px;
+  }
+
+  .brand h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">
+    <img src="logo.png" alt="Apna Wallet Logo" class="logo">
+
+    <h1>Apna Wallet</h1>
+    <p>YOUR MONEY. YOUR CONTROL.</p>
+  </div>
+
+  <div class="card">
+
+    <h2 class="welcome">Welcome Back!</h2>
+
+    <p class="description">
+      Sign in to manage your wallet and explore your account.
+    </p>
+
+    <label>Mobile Number</label>
+
+    <div class="input-group">
+      <span class="input-icon">☎</span>
+      <input
+        type="tel"
+        id="mobile"
+        placeholder="03XXXXXXXXX"
+        maxlength="11"
+        inputmode="numeric">
+    </div>
+
+    <label>6-Digit PIN</label>
+
+    <div class="input-group">
+      <span class="input-icon">●</span>
+
+      <input
+        type="password"
+        id="pin"
+        placeholder="Enter your PIN"
+        maxlength="6"
+        inputmode="numeric">
+
+      <button
+        type="button"
+        class="show-btn"
+        id="showBtn"
+        onclick="togglePin()">
+        SHOW
+      </button>
+    </div>
+
+    <button class="login-btn" onclick="login()">
+      Sign In &nbsp; →
+    </button>
+
+    <div class="links">
+      <a href="forgot-pin.html">Forgot PIN?</a>
+    </div>
+
+    <p class="message" id="message"></p>
+
+  </div>
+
+  <div class="signup">
+    New to Apna Wallet?
+    <a href="signup.html">Register Now</a>
+  </div>
+
+  <div class="footer">
+    APNA WALLET APPLICATION
+  </div>
+
+</div>
+
+<script>
+
+function togglePin() {
+  let pin = document.getElementById("pin");
+  let btn = document.getElementById("showBtn");
+
+  if (pin.type === "password") {
+    pin.type = "text";
+    btn.innerText = "HIDE";
+  } else {
+    pin.type = "password";
+    btn.innerText = "SHOW";
+  }
+}
+
+function login() {
+  let mobile = document.getElementById("mobile").value;
+  let pin = document.getElementById("pin").value;
+  let message = document.getElementById("message");
+
+  if (!/^03[0-9]{9}$/.test(mobile)) {
+    message.innerText = "Enter a valid mobile number.";
+    return;
+  }
+
+  if (!/^[0-9]{6}$/.test(pin)) {
+    message.innerText = "PIN must contain 6 digits.";
+    return;
+  }
+
+  sessionStorage.setItem("pakwalletLogin", "true");
+
+  message.innerText = "Login successful!";
+
+  setTimeout(function() {
+    window.location.href = "dashboard.html";
+  }, 1000);
+}
+
+</script>
+
+</body>
+</html>

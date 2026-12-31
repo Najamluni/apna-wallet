@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile - Apna Wallet</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F2F6F4;
+  color: #123D32;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 25px;
+}
+
+.back-btn {
+  width: 43px;
+  height: 43px;
+  background: white;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #087B55;
+  text-decoration: none;
+  font-size: 25px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.header h2 {
+  font-size: 21px;
+}
+
+.header p {
+  color: #82918A;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+  background: linear-gradient(135deg, #075B43, #0B9667);
+  padding: 28px 20px;
+  border-radius: 21px;
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px #087B5530;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #ffffff22;
+  border: 3px solid #ffffff70;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  font-weight: bold;
+  margin: 0 auto 15px;
+}
+
+.profile-card h2 {
+  font-size: 22px;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.profile-card p {
+  font-size: 13px;
+  opacity: .85;
+}
+
+.active-status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 13px;
+  background: #ffffff20;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* SECTION */
+
+.section-title {
+  font-size: 17px;
+  margin: 27px 0 14px;
+}
+
+/* ACCOUNT INFO */
+
+.info-card {
+  background: white;
+  padding: 18px;
+  border-radius: 17px;
+  box-shadow: 0 4px 15px #00000007;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #EDF1EE;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #EAF7EF;
+  color: #087B55;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.info-text {
+  min-width: 0;
+}
+
+.info-text p {
+  font-size: 11px;
+  color: #82918A;
+  margin-bottom: 6px;
+}
+
+.info-text strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* ACCOUNT ACTIONS */
+
+.actions {
+  background: white;
+  padding: 8px 18px;
+  border-radius: 17px;
+  box-shadow: 0 4px 15px #00000007;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 0;
+  border-bottom: 1px solid #EDF1EE;
+  text-decoration: none;
+  color: #123D32;
+}
+
+.action:last-child {
+  border-bottom: none;
+}
+
+.action-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-icon {
+  width: 40px;
+  height: 40px;
+  background: #EAF7EF;
+  color: #087B55;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.action-text strong {
+  display: block;
+  font-size: 13px;
+}
+
+.action-text p {
+  color: #929E97;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.arrow {
+  color: #A3B0A8;
+  font-size: 22px;
+}
+
+/* BUTTONS */
+
+.logout-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 23px;
+  border: 1px solid #F1D8D8;
+  border-radius: 13px;
+  background: #FFF4F4;
+  color: #D35454;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  color: #98A69F;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <a href="dashboard.html" class="back-btn">‹</a>
+
+    <div>
+      <h2>My Profile</h2>
+      <p>Manage your wallet account</p>
+    </div>
+
+  </div>
+
+  <!-- PROFILE CARD -->
+
+  <div class="profile-card">
+
+    <div class="profile-avatar" id="profileAvatar">
+      A
+    </div>
+
+    <h2 id="profileName">Apna Wallet User</h2>
+
+    <p id="profileMobile">03001234567</p>
+
+    <div class="active-status">
+      ● Active Wallet
+    </div>
+
+  </div>
+
+  <!-- ACCOUNT INFORMATION -->
+
+  <h3 class="section-title">Account Information</h3>
+
+  <div class="info-card">
+
+    <div class="info-item">
+
+      <div class="info-icon">👤</div>
+
+      <div class="info-text">
+        <p>Full Name</p>
+        <strong id="infoName">Apna Wallet User</strong>
+      </div>
+
+    </div>
+
+    <div class="info-item">
+
+      <div class="info-icon">📱</div>
+
+      <div class="info-text">
+        <p>Mobile Number</p>
+        <strong id="infoMobile">03001234567</strong>
+      </div>
+
+    </div>
+
+    <div class="info-item">
+
+      <div class="info-icon">💳</div>
+
+      <div class="info-text">
+        <p>Wallet Account Number</p>
+        <strong id="profileAccount">AW-000123</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ACCOUNT SETTINGS -->
+
+  <h3 class="section-title">Account Settings</h3>
+
+  <div class="actions">
+
+    <a href="change-pin.html" class="action">
+
+      <div class="action-left">
+
+        <div class="action-icon">🔐</div>
+
+        <div class="action-text">
+          <strong>Change PIN</strong>
+          <p>Update your security PIN</p>
+        </div>
+
+      </div>
+
+      <span class="arrow">›</span>
+
+    </a>
+
+    <a href="dashboard.html" class="action">
+
+      <div class="action-left">
+
+        <div class="action-icon">🏠</div>
+
+        <div class="action-text">
+          <strong>Dashboard</strong>
+          <p>Return to your wallet</p>
+        </div>
+
+      </div>
+
+      <span class="arrow">›</span>
+
+    </a>
+
+  </div>
+
+  <!-- LOGOUT -->
+
+  <button class="logout-btn" onclick="logout()">
+    ↪ Logout
+  </button>
+
+  <div class="footer">
+    Apna Wallet © 2026
+  </div>
+
+</div>
+
+<!-- ACCOUNT DATA -->
+
+<script src="account.js"></script>
+
+<script>
+
+if (typeof apnawalletUser !== "undefined" && apnawalletUser) {
+
+  const name = apnawalletUser.name || "Apna Wallet User";
+  const mobile = apnawalletUser.mobile || "Not Available";
+  const account = apnawalletUser.accountNumber || "Not Available";
+
+  document.getElementById("profileName").innerText = name;
+  document.getElementById("infoName").innerText = name;
+
+  document.getElementById("profileMobile").innerText = mobile;
+  document.getElementById("infoMobile").innerText = mobile;
+
+  document.getElementById("profileAccount").innerText = account;
+
+  document.getElementById("profileAvatar").innerText =
+    name.charAt(0).toUpperCase();
+
+}
+
+// LOGOUT
+
+function logout() {
+
+  sessionStorage.removeItem("apnawalletLogin");
+
+  window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>

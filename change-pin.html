@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Change PIN - Apna Wallet</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F2F6F4;
+  color: #123D32;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 420px;
+  margin: 25px auto;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.back-btn {
+  width: 43px;
+  height: 43px;
+  background: white;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #087B55;
+  text-decoration: none;
+  font-size: 25px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.header h2 {
+  font-size: 21px;
+}
+
+.header p {
+  font-size: 12px;
+  color: #82918A;
+  margin-top: 5px;
+}
+
+/* SECURITY CARD */
+
+.security-card {
+  background: linear-gradient(135deg, #075B43, #0B9667);
+  padding: 25px;
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 10px 25px #087B5530;
+  position: relative;
+  overflow: hidden;
+}
+
+.security-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 17px;
+  background: #ffffff20;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.security-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.security-card p {
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: .85;
+}
+
+/* FORM CARD */
+
+.form-card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  margin-top: 22px;
+  box-shadow: 0 5px 20px #00000008;
+}
+
+.form-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 12px;
+  color: #82918A;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+/* INPUT */
+
+.field {
+  margin-bottom: 21px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.input-box {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 16px 65px 16px 15px;
+  border: 1px solid #DCE6E0;
+  border-radius: 12px;
+  background: #FAFCFB;
+  outline: none;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: #123D32;
+}
+
+input:focus {
+  border-color: #087B55;
+  background: white;
+}
+
+input::placeholder {
+  letter-spacing: 1px;
+  font-size: 13px;
+  color: #AAB6B0;
+}
+
+.show-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #087B55;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  width: auto;
+  padding: 5px;
+}
+
+/* SECURITY NOTE */
+
+.note {
+  background: #EFF8F3;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #477260;
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+/* BUTTON */
+
+.update-btn {
+  width: 100%;
+  padding: 17px;
+  margin-top: 23px;
+  border: none;
+  border-radius: 12px;
+  background: #087B55;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.update-btn:active {
+  transform: scale(.98);
+}
+
+.message {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #98A69F;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <a href="dashboard.html" class="back-btn">‹</a>
+
+    <div>
+      <h2>Change PIN</h2>
+      <p>Update your security PIN</p>
+    </div>
+
+  </div>
+
+  <!-- SECURITY CARD -->
+
+  <div class="security-card">
+
+    <div class="security-icon">🔐</div>
+
+    <h3>Protect Your Wallet</h3>
+
+    <p>
+      Change your six-digit PIN regularly
+      to help protect your account.
+    </p>
+
+  </div>
+
+  <!-- FORM -->
+
+  <div class="form-card">
+
+    <h3>Update Security PIN</h3>
+
+    <p class="description">
+      Enter your current PIN and create a new six-digit PIN.
+    </p>
+
+    <!-- OLD PIN -->
+
+    <div class="field">
+
+      <label for="oldPin">Current PIN</label>
+
+      <div class="input-box">
+
+        <input
+          type="password"
+          id="oldPin"
+          placeholder="Enter current PIN"
+          maxlength="6"
+          inputmode="numeric"
+        >
+
+        <button type="button" class="show-btn"
+          onclick="togglePin('oldPin', this)">
+          Show
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- NEW PIN -->
+
+    <div class="field">
+
+      <label for="newPin">New PIN</label>
+
+      <div class="input-box">
+
+        <input
+          type="password"
+          id="newPin"
+          placeholder="Enter new PIN"
+          maxlength="6"
+          inputmode="numeric"
+        >
+
+        <button type="button" class="show-btn"
+          onclick="togglePin('newPin', this)">
+          Show
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- CONFIRM PIN -->
+
+    <div class="field">
+
+      <label for="confirmPin">Confirm New PIN</label>
+
+      <div class="input-box">
+
+        <input
+          type="password"
+          id="confirmPin"
+          placeholder="Re-enter new PIN"
+          maxlength="6"
+          inputmode="numeric"
+        >
+
+        <button type="button" class="show-btn"
+          onclick="togglePin('confirmPin', this)">
+          Show
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- NOTE -->
+
+    <div class="note">
+      🔒 Your PIN must contain exactly 6 digits.
+      Never share your PIN with anyone.
+    </div>
+
+    <button class="update-btn" onclick="changePin()">
+      Update PIN →
+    </button>
+
+    <p class="message" id="message"></p>
+
+  </div>
+
+  <div class="footer">
+    Apna Wallet © 2026
+  </div>
+
+</div>
+
+<script>
+
+// SHOW / HIDE PIN
+
+function togglePin(id, button) {
+
+  const input = document.getElementById(id);
+
+  if (input.type === "password") {
+    input.type = "text";
+    button.innerText = "Hide";
+  } else {
+    input.type = "password";
+    button.innerText = "Show";
+  }
+
+}
+
+// CHANGE PIN VALIDATION
+
+function changePin() {
+
+  const oldPin = document.getElementById("oldPin").value;
+  const newPin = document.getElementById("newPin").value;
+  const confirmPin = document.getElementById("confirmPin").value;
+
+  const message = document.getElementById("message");
+
+  message.style.color = "#D35454";
+
+  if (!/^[0-9]{6}$/.test(oldPin)) {
+    message.innerText = "Current PIN must contain 6 digits.";
+    return;
+  }
+
+  if (!/^[0-9]{6}$/.test(newPin)) {
+    message.innerText = "New PIN must contain 6 digits.";
+    return;
+  }
+
+  if (newPin !== confirmPin) {
+    message.innerText = "New PINs do not match.";
+    return;
+  }
+
+  if (oldPin === newPin) {
+    message.innerText = "New PIN must be different from current PIN.";
+    return;
+  }
+
+  message.style.color = "#087B55";
+
+  message.innerText =
+    "Demo only: Real PIN change is not connected.";
+
+}
+
+</script>
+
+</body>
+</html>

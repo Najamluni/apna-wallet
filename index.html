@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna Wallet | Welcome</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #061B14, #0B3024, #071B16);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* BRAND */
+
+.brand {
+  margin-bottom: 35px;
+}
+
+.logo {
+  width: 88px;
+  height: 88px;
+  margin: auto;
+  border-radius: 27px;
+  background: linear-gradient(145deg, #34D399, #047857);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 48px;
+  font-weight: 900;
+  box-shadow: 0 12px 40px rgba(16,185,129,0.25);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.brand h1 {
+  font-size: 32px;
+  margin-top: 17px;
+  letter-spacing: 0.5px;
+}
+
+.brand p {
+  color: #8DA99C;
+  font-size: 12px;
+  margin-top: 9px;
+  letter-spacing: 2px;
+}
+
+/* MAIN CARD */
+
+.card {
+  background: rgba(16,44,35,0.95);
+  border: 1px solid #28513F;
+  border-radius: 28px;
+  padding: 35px 25px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+}
+
+.wallet-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 21px;
+  background: #173F30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 22px;
+  font-size: 32px;
+}
+
+.welcome {
+  font-size: 26px;
+  margin-bottom: 13px;
+}
+
+.description {
+  color: #A5BDB1;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* BUTTONS */
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 14px;
+  transition: 0.2s;
+}
+
+.login {
+  background: linear-gradient(100deg,#10B981,#047857);
+  color: white;
+  box-shadow: 0 8px 25px rgba(16,185,129,0.18);
+}
+
+.signup {
+  background: #102C23;
+  color: #34D399;
+  border: 1px solid #348064;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* FEATURES */
+
+.features {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin-top: 29px;
+  padding-top: 23px;
+  border-top: 1px solid #28513F;
+}
+
+.feature {
+  font-size: 12px;
+  color: #9BB3A8;
+  line-height: 1.7;
+}
+
+.feature span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 25px;
+  color: #668477;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 28px 18px;
+  }
+
+  .brand h1 {
+    font-size: 28px;
+  }
+
+  .welcome {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">
+
+    <div class="logo">A</div>
+
+    <h1>Apna Wallet</h1>
+
+    <p>YOUR MONEY. YOUR CONTROL.</p>
+
+  </div>
+
+  <div class="card">
+
+    <div class="wallet-icon">▣</div>
+
+    <h2 class="welcome">Welcome to Apna Wallet</h2>
+
+    <p class="description">
+      Your money, your control.
+      Experience a simple and modern
+      digital wallet.
+    </p>
+
+    <a href="login.html" class="button login">
+      Log In &nbsp; →
+    </a>
+
+    <a href="signup.html" class="button signup">
+      Create Account &nbsp; +
+    </a>
+
+    <div class="features">
+
+      <div class="feature">
+        <span>🔒</span>
+        Secure
+      </div>
+
+      <div class="feature">
+        <span>⚡</span>
+        Simple
+      </div>
+
+      <div class="feature">
+        <span>💳</span>
+        Digital
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    APNA WALLET APPLICATION
+  </div>
+
+</div>
+
+</body>
+</html>
